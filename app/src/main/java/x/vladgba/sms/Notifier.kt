@@ -58,9 +58,15 @@ object Notifier {
             .putExtra(ThreadActivity.EXTRA_ADDR, addr)
 
         if (pick != null) {
-            val copyPi = PendingIntent.getBroadcast(
-                c, id, Intent(base).setAction(ActionReceiver.COPY)
-                    .putExtra(ActionReceiver.EXTRA_VALUE, pick.value).putExtra(ActionReceiver.EXTRA_OTP, pick.otp),
+            val copyIntent = Intent(c, CopyActivity::class.java).apply {
+                action = ActionReceiver.COPY
+                putExtra(ActionReceiver.EXTRA_VALUE, pick.value)
+                putExtra(ActionReceiver.EXTRA_OTP, pick.otp)
+                putExtra(ThreadActivity.EXTRA_TID, tid)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            }
+            val copyPi = PendingIntent.getActivity(
+                c, id, copyIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             b.addAction(

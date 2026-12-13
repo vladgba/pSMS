@@ -75,11 +75,15 @@ class Widget : AppWidgetProvider() {
                     v.setViewVisibility(OTPS[k], View.VISIBLE)
                     v.setTextViewText(OTPS[k], code)
                     v.setContentDescription(OTPS[k], c.getString(R.string.copy_value, code))
-                    val copy = Intent(c, ActionReceiver::class.java).setAction(ActionReceiver.COPY)
-                        .putExtra(ActionReceiver.EXTRA_VALUE, code).putExtra(ActionReceiver.EXTRA_OTP, true)
+                    val copy = Intent(c, CopyActivity::class.java).apply {
+                        action = ActionReceiver.COPY
+                        putExtra(ActionReceiver.EXTRA_VALUE, code)
+                        putExtra(ActionReceiver.EXTRA_OTP, true)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                    }
                     v.setOnClickPendingIntent(
                         OTPS[k],
-                        PendingIntent.getBroadcast(c, 100 + k, copy, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                        PendingIntent.getActivity(c, 100 + k, copy, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                     )
                 }
             }

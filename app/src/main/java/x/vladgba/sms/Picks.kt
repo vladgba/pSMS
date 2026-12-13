@@ -119,7 +119,7 @@ object Picks {
             }
         }
         cm.setPrimaryClip(clip)
-        if (Build.VERSION.SDK_INT < 33) Toast.makeText(c, c.getString(R.string.copied_value, value), Toast.LENGTH_SHORT).show()
+        if (Build.VERSION.SDK_INT < 33) Toast.makeText(c.applicationContext, c.getString(R.string.copied_value, value), Toast.LENGTH_SHORT).show()
     }
 
     class Example(val addr: String, val body: String, val date: Long, val span: Span, val value: String)
